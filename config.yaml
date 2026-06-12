@@ -1,0 +1,110 @@
+# 全局保留规则
+global_keep:
+  # 保留最近 N 天内修改的文件
+  min_age_days: 7
+  # 小于此大小的文件不删除 (单位: KB)
+  min_size_kb: 0
+
+# 危险路径（清理时需要二次确认）
+dangerous_paths:
+  - "C:\\Windows"
+  - "C:\\Program Files"
+  - "C:\\Program Files (x86)"
+  - "/etc"
+  - "/usr"
+  - "/var"
+  - "/bin"
+  - "/sbin"
+  - "/System"
+  - "/Library"
+
+# 识别规则：构建缓存目录
+build_caches:
+  - name: node_modules
+    patterns:
+      - "**/node_modules"
+    description: "Node.js 依赖包"
+
+  - name: python_cache
+    patterns:
+      - "**/__pycache__"
+      - "**/*.pyc"
+      - "**/*.pyo"
+      - "**/.pytest_cache"
+      - "**/.mypy_cache"
+      - "**/.ruff_cache"
+    description: "Python 字节码缓存"
+
+  - name: java_build
+    patterns:
+      - "**/target"
+      - "**/build"
+      - "**/.gradle"
+      - "**/.idea"
+    description: "Java/Kotlin 构建输出"
+
+  - name: go_build
+    patterns:
+      - "**/vendor"
+    description: "Go 依赖缓存"
+
+  - name: rust_build
+    patterns:
+      - "**/target"
+    description: "Rust 构建输出"
+
+  - name: c_cpp_build
+    patterns:
+      - "**/build"
+      - "**/dist"
+      - "**/.vs"
+    description: "C/C++ 构建输出"
+
+  - name: frontend_build
+    patterns:
+      - "**/dist"
+      - "**/.next"
+      - "**/.nuxt"
+      - "**/.cache"
+      - "**/.parcel-cache"
+    description: "前端构建输出"
+
+  - name: vcs_cache
+    patterns:
+      - "**/.git"
+    description: "Git 仓库数据"
+    default_disabled: true
+
+# 识别规则：日志文件
+log_files:
+  - name: app_logs
+    patterns:
+      - "**/*.log"
+      - "**/logs/**"
+      - "**/log/**"
+    description: "应用日志文件"
+
+  - name: npm_logs
+    patterns:
+      - "**/npm-debug.log*"
+      - "**/yarn-debug.log*"
+      - "**/yarn-error.log*"
+      - "**/pnpm-debug.log*"
+    description: "包管理器日志"
+
+  - name: system_temp
+    patterns:
+      - "**/.tmp/**"
+      - "**/temp/**"
+      - "**/*.tmp"
+      - "**/*.temp"
+    description: "临时文件"
+
+  - name: editor_backup
+    patterns:
+      - "**/*~"
+      - "**/*.swp"
+      - "**/*.swo"
+      - "**/.DS_Store"
+      - "**/Thumbs.db"
+    description: "编辑器/系统临时文件"
